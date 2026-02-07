@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><link rel="icon" type="image/png" href="vabien_logo.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pretérito Perfecto e Indefinido - VaBien Akademi</title>
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a25;
+            --bg-hover: #22222f;
+            --accent-primary: #ec4899;
+            --accent-secondary: #f472b6;
+            --accent-gradient: linear-gradient(135deg, #ec4899 0%, #f472b6 100%);
+            --text-primary: #f5f5f7;
+            --text-secondary: #a0a0b0;
+            --text-muted: #6a6a7a;
+            --success: #10b981;
+            --success-bg: rgba(16, 185, 129, 0.15);
+            --error: #ef4444;
+            --error-bg: rgba(239, 68, 68, 0.12);
+            --warning: #f59e0b;
+            --border-subtle: rgba(255, 255, 255, 0.06);
+            --border-accent: rgba(236, 72, 153, 0.3);
+            --perfecto-color: #22d3ee;
+            --indefinido-color: #fbbf24;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {<div style="text-align:center; margin:20px 0;">
+  <img src="vabien_logo: .png;" alt="Logo" style="width:120px; height:auto;">
+</div>
+            font-family: system-ui, -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+        .header { text-align: center; padding: 30px 20px; }
+
+        .brand { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+
+        .brand-icon {
+            width: 50px; height: 50px;
+            background: var(--accent-gradient);
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 20px;
+        }
+
+        .brand-text { font-size: 24px; font-weight: 600; }
+        .brand-text span {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background: var(--accent-gradient);
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .test-title { font-size: 24px; font-weight: 700; margin-bottom: 10px; }
+        .test-subtitle { color: var(--text-secondary); font-size: 14px; margin-bottom: 25px; }
+
+        .grammar-box {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-accent);
+        }
+
+        .grammar-box h3 {
+            color: var(--accent-secondary);
+            margin-bottom: 15px;
+            font-size: 15px;
+            text-align: center;
+        }
+
+        .tenses-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .tenses-grid { grid-template-columns: 1fr; }
+        }
+
+        .tense-card {
+            background: var(--bg-secondary);
+            padding: 12px;
+            border-radius: 10px;
+        }
+
+        .tense-card.perfecto { border-left: 4px solid var(--perfecto-color); }
+        .tense-card.indefinido { border-left: 4px solid var(--indefinido-color); }
+
+        .tense-card .tense-title {
+            font-weight: 700;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .tense-card.perfecto .tense-title { color: var(--perfecto-color); }
+        .tense-card.indefinido .tense-title { color: var(--indefinido-color); }
+
+        .tense-card .formula {
+            font-size: 10px;
+            background: var(--bg-card);
+            padding: 6px 10px;
+            border-radius: 5px;
+            margin-bottom: 8px;
+            font-family: monospace;
+        }
+
+        .tense-card .conj-table {
+            font-size: 9px;
+            color: var(--text-muted);
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 4px;
+        }
+
+        .tense-card .conj-item {
+            background: var(--bg-card);
+            padding: 3px 6px;
+            border-radius: 3px;
+            text-align: center;
+        }
+
+        .markers-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        @media (max-width: 500px) {
+            .markers-row { grid-template-columns: 1fr; }
+        }
+
+        .marker-box {
+            background: var(--bg-secondary);
+            padding: 8px 10px;
+            border-radius: 8px;
+            font-size: 9px;
+        }
+
+        .marker-box .marker-title {
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .marker-box.perfecto .marker-title { color: var(--perfecto-color); }
+        .marker-box.indefinido .marker-title { color: var(--indefinido-color); }
+
+        .marker-box .marker-list { color: var(--text-muted); }
+
+        .stats-bar { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-bottom: 25px; }
+
+        .stat-item {
+            display: flex; align-items: center; gap: 8px;
+            padding: 8px 14px;
+            background: var(--bg-card);
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .stat-value { font-family: monospace; font-size: 16px; font-weight: 700; color: var(--accent-secondary); }
+        .stat-label { font-size: 10px; color: var(--text-muted); text-transform: uppercase; }
+
+        #timer.warning { color: var(--warning); }
+        #timer.danger { color: var(--error); }
+
+        .progress-section { margin-bottom: 25px; }
+        .progress-header { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 13px; }
+        .progress-percent { font-weight: 700; color: var(--accent-primary); }
+        .progress-bar { height: 6px; background: var(--bg-secondary); border-radius: 8px; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--accent-gradient); border-radius: 8px; transition: width 0.5s; }
+
+        .question-card {
+            background: var(--bg-card);
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 14px;
+            border: 1px solid var(--border-subtle);
+            transition: all 0.3s ease;
+        }
+
+        .question-card.answered-correct { border-color: var(--success); background: var(--success-bg); }
+        .question-card.answered-wrong { border-color: var(--error); background: var(--error-bg); }
+
+        .question-header { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+
+        .question-number {
+            width: 30px; height: 30px;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 12px;
+            color: var(--accent-secondary);
+            flex-shrink: 0;
+        }
+
+        .question-content { flex: 1; }
+
+        .question-text { font-size: 14px; line-height: 1.5; }
+
+        .question-text .blank {
+            display: inline-block;
+            min-width: 90px;
+            border-bottom: 2px dashed var(--accent-primary);
+            margin: 0 3px;
+            text-align: center;
+        }
+
+        .question-hint {
+            display: block;
+            margin-top: 6px;
+            font-size: 11px;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+        @media (max-width: 500px) {
+            .options-grid { grid-template-columns: 1fr; }
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            background: var(--bg-secondary);
+            border: 2px solid transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option:hover:not(.disabled) {
+            background: var(--bg-hover);
+            border-color: var(--border-accent);
+        }
+
+        .option.correct { border-color: var(--success); background: var(--success-bg); }
+        .option.wrong { border-color: var(--error); background: var(--error-bg); }
+        .option.disabled { cursor: not-allowed; opacity: 0.7; }
+
+        .option-marker {
+            width: 24px; height: 24px;
+            border-radius: 5px;
+            background: var(--bg-card);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 600; font-size: 10px;
+            color: var(--text-secondary);
+            flex-shrink: 0;
+        }
+
+        .option.correct .option-marker { background: var(--success); color: white; }
+        .option.wrong .option-marker { background: var(--error); color: white; }
+
+        .option-text { flex: 1; font-size: 13px; }
+
+        .feedback {
+            margin-top: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 11px;
+            line-height: 1.5;
+            display: none;
+        }
+
+        .feedback.show { display: block; animation: slideIn 0.3s ease; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+
+        .feedback.correct { background: var(--success-bg); border-left: 3px solid var(--success); color: #a7f3d0; }
+        .feedback.wrong { background: var(--error-bg); border-left: 3px solid var(--error); color: #fecaca; }
+
+        .submit-section { text-align: center; margin-top: 35px; padding: 25px; }
+
+        .submit-btn {
+            padding: 14px 40px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #fff;
+            background: var(--accent-gradient);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(236, 72, 153, 0.3); }
+        .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex; align-items: center; justify-content: center;
+            z-index: 2000;
+            opacity: 0; visibility: hidden;
+            transition: all 0.3s;
+            padding: 20px;
+        }
+
+        .modal-overlay.show { opacity: 1; visibility: visible; }
+
+        .modal {
+            background: var(--bg-card);
+            border-radius: 18px;
+            padding: 35px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .result-icon { font-size: 55px; margin-bottom: 12px; }
+        .result-title { font-size: 26px; font-weight: 700; margin-bottom: 8px; }
+        .result-subtitle { color: var(--text-secondary); margin-bottom: 18px; font-size: 13px; }
+
+        .result-score { display: inline-block; padding: 12px 35px; background: var(--bg-secondary); border-radius: 10px; margin-bottom: 18px; }
+        .score-value { font-family: monospace; font-size: 42px; font-weight: 700; background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .score-max { font-size: 18px; color: var(--text-muted); }
+
+        .result-stats { display: flex; justify-content: center; gap: 25px; margin-bottom: 18px; }
+        .result-stat-value { font-size: 22px; font-weight: 700; }
+        .correct-color { color: var(--success); }
+        .wrong-color { color: var(--error); }
+        .result-stat-label { font-size: 10px; color: var(--text-muted); }
+
+        .restart-btn {
+            padding: 10px 25px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #fff;
+            background: var(--accent-gradient);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="brand">
+                <div class="brand-icon">VA</div>
+                <div class="brand-text">VaBien <span>Akademi</span></div>
+            </div>
+            <div class="level-badge">📖 Nivel A1-A2</div>
+            <h1 class="test-title">Pretérito Perfecto e Indefinido</h1>
+            <p class="test-subtitle">-AR, -ER, -IR Fiilleri ile Geçmiş Zamanlar</p>
+        </header>
+
+        <div class="grammar-box">
+            <h3>📚 İki Geçmiş Zaman Karşılaştırması</h3>
+            <div class="tenses-grid">
+                <div class="tense-card perfecto">
+                    <div class="tense-title">🩵 PRETÉRITO PERFECTO</div>
+                    <div class="formula">HABER + Participio (-ado / -ido)</div>
+                    <div class="conj-table">
+                        <div class="conj-item">he</div>
+                        <div class="conj-item">has</div>
+                        <div class="conj-item">ha</div>
+                        <div class="conj-item">hemos</div>
+                        <div class="conj-item">habéis</div>
+                        <div class="conj-item">han</div>
+                    </div>
+                    <div style="font-size:9px;color:var(--text-muted);margin-top:6px;">
+                        -AR → -ado (hablado) | -ER/-IR → -ido (comido, vivido)
+                    </div>
+                </div>
+                <div class="tense-card indefinido">
+                    <div class="tense-title">💛 PRETÉRITO INDEFINIDO</div>
+                    <div class="formula">-AR: -é, -aste, -ó, -amos, -asteis, -aron</div>
+                    <div class="formula">-ER/-IR: -í, -iste, -ió, -imos, -isteis, -ieron</div>
+                    <div style="font-size:9px;color:var(--text-muted);margin-top:6px;">
+                        hablé, comí, viví | habló, comió, vivió
+                    </div>
+                </div>
+            </div>
+            <div class="markers-row">
+                <div class="marker-box perfecto">
+                    <div class="marker-title">🩵 PERFECTO Belirteçleri</div>
+                    <div class="marker-list">hoy, esta mañana, esta semana, este mes, este año, todavía, ya, nunca, siempre</div>
+                </div>
+                <div class="marker-box indefinido">
+                    <div class="marker-title">💛 INDEFINIDO Belirteçleri</div>
+                    <div class="marker-list">ayer, anoche, anteayer, la semana pasada, el mes/año pasado, en 2020, hace...</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div>
+                    <div class="stat-label">Süre</div>
+                    <div class="stat-value" id="timer">30:00</div>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div>
+                    <div class="stat-label">Sorular</div>
+                    <div class="stat-value">50</div>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div>
+                    <div class="stat-label">Puan</div>
+                    <div class="stat-value" id="currentScore">0</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="progress-section">
+            <div class="progress-header">
+                <span>Tamamlanan</span>
+                <span class="progress-percent" id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <form id="quizForm"></form>
+
+        <div class="submit-section">
+            <button type="button" class="submit-btn" id="submitBtn" onclick="submitQuiz()">
+                Testi Bitir →
+            </button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="resultsModal">
+        <div class="modal">
+            <div class="result-icon" id="resultIcon">🎉</div>
+            <h2 class="result-title" id="resultTitle">Tebrikler!</h2>
+            <p class="result-subtitle" id="resultSubtitle">Testi tamamladınız</p>
+            <div class="result-score">
+                <span class="score-value" id="finalScore">0</span>
+                <span class="score-max">/100</span>
+            </div>
+            <div class="result-stats">
+                <div>
+                    <div class="result-stat-value correct-color" id="correctCount">0</div>
+                    <div class="result-stat-label">Doğru</div>
+                </div>
+                <div>
+                    <div class="result-stat-value wrong-color" id="wrongCount">0</div>
+                    <div class="result-stat-label">Yanlış</div>
+                </div>
+            </div>
+            <button class="restart-btn" onclick="location.reload()">🔄 Tekrar Dene</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            // Rastgele karışık sorular - Perfecto ve Indefinido, -AR, -ER, -IR
+            {id:1,q:"Ayer yo ___ mucho. (trabajar)",hint:"(Dün çok çalıştım)",
+            options:["he trabajado","trabajé","trabajo","trabajaba"],correct:1,
+            explanation:"'Ayer' = Indefinido. -AR: yo → -é. Yo TRABAJÉ."},
+
+            {id:2,q:"Esta mañana tú ___ con María. (hablar)",hint:"(Bu sabah María ile konuştun)",
+            options:["hablaste","hablas","has hablado","hablabas"],correct:2,
+            explanation:"'Esta mañana' = Perfecto. Tú HAS HABLADO."},
+
+            {id:3,q:"En 2020 nosotros ___ a México. (viajar)",hint:"(2020'de Meksika'ya seyahat ettik)",
+            options:["hemos viajado","viajamos","viajábamos","viajaremos"],correct:1,
+            explanation:"'En 2020' = Indefinido. -AR: nosotros → -amos. VIAJAMOS."},
+
+            {id:4,q:"Hoy yo ___ paella. (comer)",hint:"(Bugün paella yedim)",
+            options:["comí","he comido","como","comía"],correct:1,
+            explanation:"'Hoy' = Perfecto. -ER → -ido. Yo HE COMIDO."},
+
+            {id:5,q:"La semana pasada ella ___ un libro. (comprar)",hint:"(Geçen hafta bir kitap aldı)",
+            options:["ha comprado","compró","compra","compraba"],correct:1,
+            explanation:"'La semana pasada' = Indefinido. -AR: ella → -ó. Ella COMPRÓ."},
+
+            {id:6,q:"Este mes nosotros ___ la casa. (limpiar)",hint:"(Bu ay evi temizledik)",
+            options:["limpiamos","hemos limpiado","limpiábamos","limpiaremos"],correct:1,
+            explanation:"'Este mes' = Perfecto. Nosotros HEMOS LIMPIADO."},
+
+            {id:7,q:"Anoche tú ___ el periódico. (leer)",hint:"(Dün gece gazete okudun)",
+            options:["has leído","leíste","lees","leías"],correct:1,
+            explanation:"'Anoche' = Indefinido. -ER: tú → -iste. Tú LEÍSTE."},
+
+            {id:8,q:"Nunca ___ a España. (viajar - yo)",hint:"(Hiç İspanya'ya gitmedim)",
+            options:["viajé","he viajado","viajo","viajaba"],correct:1,
+            explanation:"'Nunca' (hiç) = Perfecto. Nunca HE VIAJADO."},
+
+            {id:9,q:"El año pasado vosotros ___ español. (aprender)",hint:"(Geçen yıl İspanyolca öğrendiniz)",
+            options:["habéis aprendido","aprendisteis","aprendéis","aprendíais"],correct:1,
+            explanation:"'El año pasado' = Indefinido. -ER: vosotros → -isteis. APRENDISTEIS."},
+
+            {id:10,q:"Esta semana ella ___ la carta. (leer)",hint:"(Bu hafta mektubu okudu)",
+            options:["leyó","ha leído","lee","leía"],correct:1,
+            explanation:"'Esta semana' = Perfecto. Leer → leído. Ella HA LEÍDO."},
+
+            {id:11,q:"Hace dos años ellos ___ en Madrid. (estudiar)",hint:"(İki yıl önce Madrid'de çalıştılar)",
+            options:["han estudiado","estudiaron","estudian","estudiaban"],correct:1,
+            explanation:"'Hace dos años' = Indefinido. -AR: ellos → -aron. ESTUDIARON."},
+
+            {id:12,q:"Hoy yo ___ una carta. (escribir)",hint:"(Bugün bir mektup yazdım)",
+            options:["escribí","he escrito","escribo","escribía"],correct:1,
+            explanation:"'Hoy' = Perfecto. Escribir → escrito (düzensiz). HE ESCRITO."},
+
+            {id:13,q:"Ayer ella ___ agua. (beber)",hint:"(Dün su içti)",
+            options:["ha bebido","bebió","bebe","bebía"],correct:1,
+            explanation:"'Ayer' = Indefinido. -ER: ella → -ió. Ella BEBIÓ."},
+
+            {id:14,q:"¿Ya ___ (tú) el desayuno? (preparar)",hint:"(Kahvaltıyı hazırladın mı? - ya)",
+            options:["preparaste","has preparado","preparas","preparabas"],correct:1,
+            explanation:"'Ya' (zaten) = Perfecto. ¿Ya HAS PREPARADO?"},
+
+            {id:15,q:"En 2002 ella ___ en un barco. (vivir)",hint:"(2002'de bir teknede yaşadı)",
+            options:["ha vivido","vivió","vive","vivía"],correct:1,
+            explanation:"'En 2002' = Indefinido. -IR: ella → -ió. Ella VIVIÓ."},
+
+            {id:16,q:"Esta mañana tú ___ tarde. (salir)",hint:"(Bu sabah geç çıktın)",
+            options:["saliste","has salido","sales","salías"],correct:1,
+            explanation:"'Esta mañana' = Perfecto. Tú HAS SALIDO."},
+
+            {id:17,q:"El mes pasado vosotros ___ la casa. (limpiar)",hint:"(Geçen ay evi temizlediniz)",
+            options:["habéis limpiado","limpiasteis","limpiáis","limpiabais"],correct:1,
+            explanation:"'El mes pasado' = Indefinido. -AR: vosotros → -asteis. LIMPIASTEIS."},
+
+            {id:18,q:"Nosotros ___ el partido. (ver)",hint:"(Maçı izledik - yakın geçmiş)",
+            options:["vimos","hemos visto","vemos","veíamos"],correct:1,
+            explanation:"Yakın geçmiş = Perfecto. Ver → visto (düzensiz). HEMOS VISTO."},
+
+            {id:19,q:"Anoche tú ___ con Juan. (hablar)",hint:"(Dün gece Juan ile konuştun)",
+            options:["has hablado","hablaste","hablas","hablabas"],correct:1,
+            explanation:"'Anoche' = Indefinido. -AR: tú → -aste. Tú HABLASTE."},
+
+            {id:20,q:"Este año vosotros ___ mucho. (viajar)",hint:"(Bu yıl çok seyahat ettiniz)",
+            options:["viajasteis","habéis viajado","viajáis","viajabais"],correct:1,
+            explanation:"'Este año' = Perfecto. Vosotros HABÉIS VIAJADO."},
+
+            {id:21,q:"La semana pasada él ___ mucho. (correr)",hint:"(Geçen hafta çok koştu)",
+            options:["ha corrido","corrió","corre","corría"],correct:1,
+            explanation:"'La semana pasada' = Indefinido. -ER: él → -ió. Él CORRIÓ."},
+
+            {id:22,q:"Ellos todavía no ___ . (comer)",hint:"(Henüz yemediler - todavía no)",
+            options:["comieron","han comido","comen","comían"],correct:1,
+            explanation:"'Todavía no' (henüz değil) = Perfecto. No HAN COMIDO."},
+
+            {id:23,q:"Ayer yo ___ una carta. (escribir)",hint:"(Dün bir mektup yazdım)",
+            options:["he escrito","escribí","escribo","escribía"],correct:1,
+            explanation:"'Ayer' = Indefinido. -IR: yo → -í. Yo ESCRIBÍ."},
+
+            {id:24,q:"Él ___ en casa esta semana. (descansar)",hint:"(Bu hafta evde dinlendi)",
+            options:["descansó","ha descansado","descansa","descansaba"],correct:1,
+            explanation:"'Esta semana' = Perfecto. Él HA DESCANSADO."},
+
+            {id:25,q:"Hace un mes ellos ___ mi mensaje. (responder)",hint:"(Bir ay önce mesajıma cevap verdiler)",
+            options:["han respondido","respondieron","responden","respondían"],correct:1,
+            explanation:"'Hace un mes' = Indefinido. -ER: ellos → -ieron. RESPONDIERON."},
+
+            {id:26,q:"Hoy ellos ___ por el parque. (caminar)",hint:"(Bugün parkta yürüdüler)",
+            options:["caminaron","hemos caminado","ha caminado","han caminado"],correct:3,
+            explanation:"'Hoy' = Perfecto. Ellos HAN CAMINADO."},
+
+            {id:27,q:"Anoche tú ___ a las 11. (salir)",hint:"(Dün gece saat 11'de çıktın)",
+            options:["has salido","saliste","sales","salías"],correct:1,
+            explanation:"'Anoche' = Indefinido. -IR: tú → -iste. Tú SALISTE."},
+
+            {id:28,q:"Siempre ___ café por la mañana. (beber - yo)",hint:"(Her zaman sabah kahve içmişimdir)",
+            options:["bebí","he bebido","bebo","bebía"],correct:1,
+            explanation:"'Siempre' (her zaman - deneyim) = Perfecto. Siempre HE BEBIDO."},
+
+            {id:29,q:"El otro día yo ___ las llaves. (perder)",hint:"(Geçen gün anahtarları kaybettim)",
+            options:["he perdido","perdí","pierdo","perdía"],correct:1,
+            explanation:"'El otro día' = Indefinido. Yo PERDÍ."},
+
+            {id:30,q:"Vosotros ___ la puerta. (abrir)",hint:"(Kapıyı açtınız - yakın geçmiş)",
+            options:["abristeis","habéis abierto","abrís","abríais"],correct:1,
+            explanation:"Yakın geçmiş = Perfecto. Abrir → abierto. HABÉIS ABIERTO."},
+
+            {id:31,q:"En 2019 nosotros ___ la casa. (vender)",hint:"(2019'da evi sattık)",
+            options:["hemos vendido","vendimos","vendíamos","venderemos"],correct:1,
+            explanation:"'En 2019' = Indefinido. -ER: nosotros → -imos. VENDIMOS."},
+
+            {id:32,q:"¿___ (vosotros) el correo? (responder)",hint:"(E-postayı yanıtladınız mı?)",
+            options:["Respondisteis","Habéis respondido","Respondéis","Respondíais"],correct:1,
+            explanation:"Yakın geçmiş soru = Perfecto. ¿HABÉIS RESPONDIDO?"},
+
+            {id:33,q:"El lunes pasado María ___ a las 7. (llegar)",hint:"(Geçen pazartesi María saat 7'de geldi)",
+            options:["ha llegado","llegó","llega","llegaba"],correct:1,
+            explanation:"'El lunes pasado' = Indefinido. María LLEGÓ."},
+
+            {id:34,q:"Hoy ellos ___ un regalo. (recibir)",hint:"(Bugün bir hediye aldılar)",
+            options:["recibieron","hemos recibido","han recibido","recibí"],correct:2,
+            explanation:"'Hoy' = Perfecto. Ellos HAN RECIBIDO."},
+
+            {id:35,q:"Anteayer yo ___ la cena. (preparar)",hint:"(Önceki gün akşam yemeğini hazırladım)",
+            options:["he preparado","preparé","preparo","preparaba"],correct:1,
+            explanation:"'Anteayer' = Indefinido. Yo PREPARÉ."},
+
+            {id:36,q:"Este mes ella ___ tres kilos. (perder)",hint:"(Bu ay üç kilo verdi)",
+            options:["perdió","ha perdido","pierde","perdía"],correct:1,
+            explanation:"'Este mes' = Perfecto. Ella HA PERDIDO."},
+
+            {id:37,q:"La semana pasada nosotros ___ la puerta. (abrir)",hint:"(Geçen hafta kapıyı açtık)",
+            options:["hemos abierto","abrimos","abríamos","abriremos"],correct:1,
+            explanation:"'La semana pasada' = Indefinido. -IR: nosotros → -imos. ABRIMOS."},
+
+            {id:38,q:"¿Ya ___ (tú)? (decidir)",hint:"(Karar verdin mi? - ya)",
+            options:["decidiste","has decidido","decides","decidías"],correct:1,
+            explanation:"'Ya' = Perfecto. ¿Ya HAS DECIDIDO?"},
+
+            {id:39,q:"Hace tres años ellos ___ a México. (ir)",hint:"(Üç yıl önce Meksika'ya gittiler)",
+            options:["han ido","fueron","van","iban"],correct:1,
+            explanation:"'Hace tres años' = Indefinido. IR düzensiz: ellos → fueron. FUERON."},
+
+            {id:40,q:"Nosotros ___ en Barcelona. (vivir)",hint:"(Barcelona'da yaşadık - deneyim)",
+            options:["vivimos","hemos vivido","vivíamos","viviremos"],correct:1,
+            explanation:"Deneyim bildirmek = Perfecto. Nosotros HEMOS VIVIDO."},
+
+            {id:41,q:"Ayer ellos ___ por la playa. (caminar)",hint:"(Dün sahilde yürüdüler)",
+            options:["han caminado","caminaron","caminan","caminaban"],correct:1,
+            explanation:"'Ayer' = Indefinido. -AR: ellos → -aron. CAMINARON."},
+
+            {id:42,q:"Esta tarde yo ___ la casa. (limpiar)",hint:"(Bu öğleden sonra evi temizledim)",
+            options:["limpié","has limpiado","he limpiado","limpiaste"],correct:2,
+            explanation:"'Esta tarde' = Perfecto. Yo HE LIMPIADO."},
+
+            {id:43,q:"En julio ella ___ la verdad. (descubrir)",hint:"(Temmuz'da gerçeği keşfetti)",
+            options:["ha descubierto","descubrió","descubre","descubría"],correct:1,
+            explanation:"'En julio' (geçmiş) = Indefinido. Ella DESCUBRIÓ."},
+
+            {id:44,q:"Él ___ a Madrid este año. (ir)",hint:"(Bu yıl Madrid'e gitti)",
+            options:["fue","ha ido","va","iba"],correct:1,
+            explanation:"'Este año' = Perfecto. Ir → ido. Él HA IDO."},
+
+            {id:45,q:"El año pasado vosotros ___ mucho. (sufrir)",hint:"(Geçen yıl çok acı çektiniz)",
+            options:["habéis sufrido","sufristeis","sufrís","sufríais"],correct:1,
+            explanation:"'El año pasado' = Indefinido. -IR: vosotros → -isteis. SUFRISTEIS."},
+
+            {id:46,q:"Ellas ___ la verdad. (descubrir)",hint:"(Gerçeği keşfettiler - yakın geçmiş)",
+            options:["descubrieron","han descubierto","descubren","descubrían"],correct:1,
+            explanation:"Yakın geçmiş = Perfecto. Descubrir → descubierto. HAN DESCUBIERTO."},
+
+            {id:47,q:"En verano nosotros ___ en la playa. (nadar)",hint:"(Yazın sahilde yüzdük)",
+            options:["hemos nadado","nadamos","nadábamos","nadaremos"],correct:1,
+            explanation:"'En verano' (geçmiş belirli) = Indefinido. Nosotros NADAMOS."},
+
+            {id:48,q:"Nunca ___ sushi. (probar - yo)",hint:"(Hiç suşi tatmadım)",
+            options:["probé","he probado","pruebo","probaba"],correct:1,
+            explanation:"'Nunca' = Perfecto. Nunca HE PROBADO."},
+
+            {id:49,q:"Esta mañana yo ___ café, pero ayer ___ té. (beber)",hint:"(Bu sabah kahve içtim, ama dün çay içtim)",
+            options:["bebí / he bebido","he bebido / bebí","bebo / bebía","bebía / bebo"],correct:1,
+            explanation:"'Esta mañana' = Perfecto (HE BEBIDO), 'ayer' = Indefinido (BEBÍ)."},
+
+            {id:50,q:"Nunca ___ a Japón, pero el año pasado ___ a China. (ir)",hint:"(Hiç Japonya'ya gitmedim, ama geçen yıl Çin'e gittim)",
+            options:["fui / he ido","he ido / fui","voy / iba","iba / voy"],correct:1,
+            explanation:"'Nunca' = Perfecto (HE IDO), 'el año pasado' = Indefinido (FUI)."}
+        ];
+
+        const totalQuestions = 50;
+        let userAnswers = {};
+        let timeLeft = 30 * 60;
+        let timerInterval;
+
+        function renderQuestions() {
+            const form = document.getElementById('quizForm');
+            let html = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            questions.forEach((q) => {
+                html += '<div class="question-card" data-question="'+q.id+'">' +
+                    '<div class="question-header"><span class="question-number">'+String(q.id).padStart(2,'0')+'</span>' +
+                    '<div class="question-content">' +
+                    '<p class="question-text">'+q.q.replace(/___/g,'<span class="blank">___</span>')+'<span class="question-hint">'+q.hint+'</span></p></div></div>' +
+                    '<div class="options-grid">';
+
+                q.options.forEach((opt, j) => {
+                    html += '<div class="option" data-value="'+j+'"><span class="option-marker">'+letters[j]+'</span><span class="option-text">'+opt+'</span></div>';
+                });
+
+                html += '</div><div class="feedback"></div></div>';
+            });
+
+            form.innerHTML = html;
+            initializeOptions();
+        }
+
+        function initializeOptions() {
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    if (this.classList.contains('disabled')) return;
+
+                    const card = this.closest('.question-card');
+                    const questionNum = parseInt(card.dataset.question);
+                    const value = parseInt(this.dataset.value);
+                    const q = questions.find(x => x.id === questionNum);
+                    const feedback = card.querySelector('.feedback');
+
+                    card.querySelectorAll('.option').forEach(opt => opt.classList.add('disabled'));
+                    userAnswers[questionNum] = value;
+
+                    const correctOption = card.querySelector('[data-value="'+q.correct+'"]');
+                    correctOption.classList.add('correct');
+
+                    if (value === q.correct) {
+                        this.classList.add('correct');
+                        card.classList.add('answered-correct');
+                        feedback.className = 'feedback correct show';
+                        feedback.innerHTML = '<strong>✓ Doğru!</strong> '+q.explanation;
+                        document.getElementById('currentScore').textContent = parseInt(document.getElementById('currentScore').textContent) + 2;
+                    } else {
+                        this.classList.add('wrong');
+                        card.classList.add('answered-wrong');
+                        feedback.className = 'feedback wrong show';
+                        feedback.innerHTML = '<strong>✗ Yanlış</strong> - Doğru: <strong>'+q.options[q.correct]+'</strong><br><br>'+q.explanation;
+                    }
+
+                    updateProgress();
+                });
+            });
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                const m = Math.floor(timeLeft / 60);
+                const s = timeLeft % 60;
+                const el = document.getElementById('timer');
+                el.textContent = m.toString().padStart(2,'0')+':'+s.toString().padStart(2,'0');
+                el.classList.remove('warning','danger');
+                if (timeLeft <= 300 && timeLeft > 60) el.classList.add('warning');
+                else if (timeLeft <= 60) el.classList.add('danger');
+                if (timeLeft <= 0) { clearInterval(timerInterval); submitQuiz(); }
+            }, 1000);
+        }
+
+        function updateProgress() {
+            const answered = Object.keys(userAnswers).length;
+            const percent = Math.round((answered / totalQuestions) * 100);
+            document.getElementById('progressPercent').textContent = percent + '%';
+            document.getElementById('progressFill').style.width = percent + '%';
+        }
+
+        function submitQuiz() {
+            clearInterval(timerInterval);
+            let correctCount = 0;
+
+            questions.forEach(q => {
+                const card = document.querySelector('[data-question="'+q.id+'"]');
+                const userAnswer = userAnswers[q.id];
+                const feedback = card.querySelector('.feedback');
+
+                card.querySelectorAll('.option').forEach(opt => opt.classList.add('disabled'));
+
+                if (userAnswer === q.correct) {
+                    correctCount++;
+                } else if (userAnswer === undefined) {
+                    card.classList.add('answered-wrong');
+                    card.querySelector('[data-value="'+q.correct+'"]').classList.add('correct');
+                    feedback.className = 'feedback wrong show';
+                    feedback.innerHTML = '<strong>⚠️ Cevaplanmadı</strong> - Doğru: <strong>'+q.options[q.correct]+'</strong><br><br>'+q.explanation;
+                }
+            });
+
+            const score = Math.round((correctCount / totalQuestions) * 100);
+            document.getElementById('currentScore').textContent = score;
+            document.getElementById('finalScore').textContent = score;
+            document.getElementById('correctCount').textContent = correctCount;
+            document.getElementById('wrongCount').textContent = totalQuestions - correctCount;
+
+            const icon = document.getElementById('resultIcon');
+            const title = document.getElementById('resultTitle');
+            const subtitle = document.getElementById('resultSubtitle');
+
+            if (score >= 90) { icon.textContent = '🏆'; title.textContent = 'Mükemmel!'; subtitle.textContent = 'Geçmiş zamanları çok iyi biliyorsunuz!'; }
+            else if (score >= 70) { icon.textContent = '🎉'; title.textContent = 'Çok İyi!'; subtitle.textContent = 'Başarılı bir performans!'; }
+            else if (score >= 50) { icon.textContent = '📚'; title.textContent = 'İyi Çalışma'; subtitle.textContent = 'Biraz daha pratik faydalı olabilir.'; }
+            else { icon.textContent = '💪'; title.textContent = 'Devam Et!'; subtitle.textContent = 'Perfecto ve Indefinido kurallarını tekrar gözden geçirin.'; }
+
+            document.getElementById('resultsModal').classList.add('show');
+            document.getElementById('submitBtn').disabled = true;
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            renderQuestions();
+            startTimer();
+        });
+    </script>
+</body>
+</html>
